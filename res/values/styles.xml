@@ -1,0 +1,10 @@
+<resources>
+  <style name="Studio" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">#e6f4f3</item>
+    <item name="android:statusBarColor">#e6f4f3</item>
+    <item name="android:navigationBarColor">#ffffff</item>
+    <item name="android:windowLightNavigationBar">true</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:colorAccent">#08786f</item>
+  </style>
+</resources>

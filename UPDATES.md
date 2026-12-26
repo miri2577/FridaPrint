@@ -1,0 +1,43 @@
+# Updates über GitHub Releases
+
+## Auf dem Handy
+
+1. Lade [FridaPrint.apk](https://github.com/miri2577/FridaPrint/releases/latest/download/FridaPrint.apk) herunter und installiere sie. Bei einer bestehenden Installation von Version 1.0 bleibt der bisherige Entwurf beim Aktualisieren erhalten. Eine Deinstallation löscht lokale Daten.
+2. Tippe ab Version 1.1 oben auf **Frida Print** und am Ende der Hilfe auf **Für Erwachsene · GitHub-Updates**. Wähle **Prüfen**. Die App greift erst dann auf GitHub zu.
+3. Bei einer neuen Version kannst du **Laden** wählen. Nach der Prüfung wählst du den Speicherort. Öffne anschließend die gespeicherte APK und bestätige das Update in Android. Wenn Android die Installation aus dieser Quelle blockiert, entscheide mit einem Erwachsenen über die Freigabe für die verwendete Datei-App.
+
+Die App nutzt den öffentlichen [Release-Kanal](https://github.com/miri2577/FridaPrint/releases/latest). Ein Konto oder ein Token ist für den Download entbehrlich. Der Download startet erst auf Wunsch. Der Android-Installationsdialog bleibt unter deiner Kontrolle.
+
+## Ablauf der Prüfung
+
+* Die App ruft `https://github.com/miri2577/FridaPrint/releases/latest/download/version.json` per HTTPS ab. Nur das als „Latest“ markierte stabile Release wird angeboten.
+* Die Datei enthält Paketname, Versionscode, Versionsname, SHA-256 und die zum festen Tag gehörende APK-Adresse. Die App akzeptiert nur den vorgesehenen Pfad im Repository `miri2577/FridaPrint` und die GitHub-Downloadserver.
+* Nur ein höherer Android-Versionscode bietet ein Update an. Die App prüft vor dem Speichern die Prüfsumme, Paketkennung, Version und Signatur der APK gegen die installierte App. Android prüft die Signatur erneut bei der Installation.
+* Der öffentliche Fingerabdruck der offiziellen Signatur liegt in [signer.sha256](signer.sha256). Selbst signierte Builds haben einen anderen Schlüssel und brauchen ihren eigenen Updatekanal.
+
+## Neue Version veröffentlichen
+
+Beide Dateien eines Releases tragen immer die Namen `FridaPrint.apk` und `version.json`. Das Tag ist `v` gefolgt von `versionName`, zum Beispiel `v1.1`. Für jede Folgeversion sowohl `versionCode` als auch `versionName` in AndroidManifest.xml erhöhen. Den Stand prüfen und nach main übertragen. Die Veröffentlichung legt einen neuen Tag an.
+
+### Über GitHub Actions
+
+1. Unter **Settings → Secrets and variables → Actions** zwei Repository-Secrets anlegen. `ANDROID_KEYSTORE_B64` enthält den vollständigen ursprünglichen PKCS12-Schlüssel in Base64, `ANDROID_KEYSTORE_PASSWORD` das zugehörige Passwort. Beide bleiben geheim. Eine gesicherte Kopie des Originalschlüssels und seines Passworts außerhalb des Projekts aufbewahren.
+2. Unter **Actions → Frida Print → Run workflow** den Branch main wählen. Ohne Veröffentlichung entsteht ein Testartefakt. Für einen öffentlichen Release die Option **Als öffentliches GitHub-Release veröffentlichen** aktivieren.
+3. Der Workflow ist auf manuellen Start im Hauptprojekt auf main beschränkt. Der Build überprüft den Fingerabdruck vor der Veröffentlichung. Nur die beiden Release-Dateien werden hochgeladen. Die Signierdaten sind weder für Testläufe aus Pull Requests noch für Forks vorgesehen.
+
+### Auf einem vertrauenswürdigen Rechner
+
+Die lokale Veröffentlichung funktioniert auch ohne GitHub-Actions-Secrets. Du benötigst das Android SDK wie im README, Python 3, Git und die GitHub CLI mit Schreibzugriff auf das Repository. Setze `KEYSTORE` auf den Pfad zum Originalschlüssel. Das Passwort kann in der zugehörigen Datei mit der zusätzlichen Endung `.pass` liegen. Bewahre beide außerhalb des Repositorys auf.
+
+```bash
+./build.sh
+python3 tools/release.py
+```
+
+Der zweite Befehl erzeugt nach der Signaturprüfung die beiden Dateien im Ordner `build/release/`. Nach dem Test veröffentlicht folgender Befehl vom aktuellen Stand des Hauptbranches aus beide Dateien zusammen.
+
+```bash
+python3 tools/release.py --publish
+```
+
+Anschließend auf [Releases](https://github.com/miri2577/FridaPrint/releases) den Tag, beide Dateien und die Markierung „Latest“ prüfen. Eine bereits vergebene Versionsnummer oder einen bereits bestehenden Tag lehnt das Skript ab.

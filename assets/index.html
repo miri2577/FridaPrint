@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e6f4f3">
+<title>Frida Print · Mein Fotoatelier</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+<header>
+<button id="help" aria-label="Frida Print – Hilfe"><svg viewBox="0 0 64 60" width="47" aria-hidden="true">
+<g stroke="#232e50" stroke-width="3.3" stroke-linejoin="round"><path fill="#f98379" d="M12 19v-7q0-3 3-3h6q3 0 3 3v7"/>
+<path fill="#ffce54" d="M5 23q0-9 9-9h9l5-8h14l5 8h4q9 0 9 9v20q0 10-10 10H15Q5 53 5 43Z"/>
+<circle cx="35" cy="33" r="15" fill="#fff"/><circle cx="35" cy="33" r="10.5" fill="#65d6c6"/></g>
+<circle cx="35" cy="33" r="6.8" fill="#232e50"/><circle cx="32.5" cy="30" r="2.8" fill="white"/><circle cx="14" cy="25" r="3.2" fill="#232e50"/><path d="M10 35q4 6 8 0" fill="none" stroke="#232e50" stroke-width="2.8" stroke-linecap="round"/></svg><span>Frida <strong>Print</strong></span></button>
+<div class="row"><button id="undo" aria-label="Rückgängig"></button><button id="redo" aria-label="Wiederholen"></button><button id="print" class="main">Drucken</button></div>
+</header>
+<section id="stage">
+<svg class="confetti" viewBox="0 0 400 450" preserveAspectRatio="none" aria-hidden="true">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+<path stroke="#f4b52f" d="M24 50q-1 16-13 18 12 0 13 14 2-13 12-15-10-2-12-17Z"/>
+<path stroke="#88ccc2" d="M377 362q-1 13-13 15 13 1 13 15 3-13 12-15-10-1-12-15Z"/>
+<path stroke="#e9918a" d="M368 85l9-13m0 22 13-6M16 349l9 12m-14-1 4 9"/>
+<path stroke="#88ccc2" d="M-5 245q35 10 32-13c-4-10-16 0-5 10q8 6 18 6"/>
+<path stroke="#a9b5ed" d="M403 223q-12-13-24 0t-20-2"/>
+</g></svg>
+<div id="paper"><canvas width="640" height="860" id="drawing" aria-label="Dein Bild. Male mit dem Finger oder verschiebe dein Foto."></canvas></div>
+<div id="toast" role="status" hidden></div>
+</section>
+<section id="dock">
+<div id="controls"></div>
+<nav id="tabs" aria-label="Werkzeuge"></nav>
+</section>
+</main>
+<div id="shade" hidden><section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogtitle"></section></div>
+<input type="file" id="gallery" accept="image/*" hidden>
+<input type="file" id="camera" accept="image/*" capture="environment" hidden>
+<input type="file" id="overlay" accept="image/png" hidden>
+<script src="art.js"></script>
+<script src="themes.js"></script>
+<script src="studio.js"></script>
+</body></html>
