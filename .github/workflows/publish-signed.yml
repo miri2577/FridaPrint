@@ -29,10 +29,9 @@ jobs:
       - name: Bereits signierte APK abrufen
         env:
           VERSION: ${{ steps.version.outputs.version }}
-          GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/contents/release/FridaPrint.apk?ref=release%2Fv$VERSION" \
-            -H 'Accept: application/vnd.github.raw+json' > build/FridaPrint.apk
+          git fetch --no-tags --depth=1 origin "refs/heads/release/v$VERSION"
+          git cat-file blob FETCH_HEAD:release/FridaPrint.apk > build/FridaPrint.apk
       - name: Android-Paket und Signatur prüfen
         run: |
           if [ ! -x "$ANDROID_HOME/build-tools/35.0.0/apksigner" ]; then
