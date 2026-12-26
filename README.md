@@ -1,34 +1,53 @@
 # Frida Print
 
-Kinderfreundliches Fotoatelier für Android ab Version 9. Die App ist ein eigenständiges Projekt für den SilverGear 5582. Sie enthält 50 Vorlagen in zehn Themenwelten, eine lokale Vorlagenmappe und einen Editor zum Malen.
+**Ein Fotoatelier für Kinder und Familien mit Android und dem SilverGear 5582.** Male Sterne um dein Foto, setze einen Astronauten in die Ecke und schreibe „Ab ins All!“ dazu. Speichere deinen Rahmen einmal und verwende ihn für jedes neue Foto wieder.
 
-**[Android-App herunterladen](https://github.com/miri2577/FridaPrint/releases/latest/download/FridaPrint.apk)** · [Releases](https://github.com/miri2577/FridaPrint/releases) · [Alle 50 Vorlagen](docs/vorlagen.png)
+**[Frida Print herunterladen (APK)](https://github.com/miri2577/FridaPrint/releases/latest/download/FridaPrint.apk)** · [Alle 50 Vorlagen ansehen](docs/vorlagen.png) · [Neue Versionen](https://github.com/miri2577/FridaPrint/releases)
 
-<img src="docs/atelier.png" width="275" alt="Frida Print mit Beispielbild, Malwerkzeugen und Vorlagen">
+<p align="center">
+  <img src="docs/atelier.png" width="31%" alt="Ein Bergsee mit Sonne, Regenbogen und dem Schriftzug Abenteuer! in Frida Print">
+  <img src="docs/mappe.png" width="31%" alt="Zehn Themen in der Vorlagenmappe, von Tiere bis Jahreszeiten">
+  <img src="docs/malen.png" width="31%" alt="Weltraumrahmen mit selbst gemalten Sternen, Astronaut und dem Text Ab ins All!">
+</p>
 
-## Installieren und aktualisieren
+## Dein erstes Bild
 
-Öffne die heruntergeladene `FridaPrint.apk` auf dem Android-Gerät und bestätige die Installation mit einem Erwachsenen. Ist Version 1.0 installiert, installiere Version 1.1 einmal auf diesem Weg darüber. Ab Version 1.1 öffnet **Frida Print → Für Erwachsene · GitHub-Updates → Prüfen** die Suche nach der neuesten stabilen Version. Dazu brauchst du kein GitHub-Konto. Die APK bleibt auch ohne Updateprüfung nutzbar.
+1. **Foto aussuchen.** Nimm mit der Kamera ein Foto auf oder wähle eins aus deiner Galerie. Du kannst es drehen, verschieben und vergrößern.
+2. **Rahmen gestalten.** Tippe auf **Vorlagen → Öffnen** und wähle eines von 50 Motiven. Oder starte mit **Leeres Blatt**. Mit dem Finger kannst du malen, radieren und Sticker verschieben. Unter **Text** findest du drei Schriften.
+3. **Noch einmal verwenden.** Tippe auf **Vorlagen → Speichern → In meine Mappe**. Frida Print speichert die Zeichnung ohne Foto. Probiere sie gleich mit einem anderen Bild aus.
+4. **Bild mitnehmen.** Über **Drucken → Foto speichern** sicherst du das fertige Bild als JPEG. Mit **Als PNG sichern** kannst du deinen transparenten Rahmen auf ein anderes Gerät übertragen.
 
-## Erste Schritte
+Die zehn Themen sind **Tiere, Natur, Am Meer, Weltraum, Zauberwelt, Geburtstag, Unterwegs, Sport, Hobbys und Jahreszeiten**. Tippe auf das Logo **Frida Print**, um die Hilfe zu öffnen.
 
-1. Wähle **Foto → Kamera** oder **Galerie**. Du kannst dein Foto verschieben, vergrößern und drehen. Für ein leeres Blatt tippe auf das Blatt mit dem Plus.
-2. Unter **Vorlagen → Öffnen** findest du die Themen. Wähle ein Motiv. Das aktuelle Foto bleibt erhalten. Der Pfeil oben macht den letzten Schritt rückgängig.
-3. Unter **Malen** bestimmst du die Stiftbreite und die Farbe. Der Radierer lässt das Foto stehen. Unter **Sticker** und **Text** kannst du Motive hinzufügen, antippen, verschieben, drehen, vergrößern und löschen.
-4. **Vorlagen → Speichern → In meine Mappe** merkt sich die Zeichnung ohne Foto. **Als PNG sichern** erzeugt eine transparente Datei für ein anderes Gerät. Eine importierte PNG ist eine flache Bildebene. Für ihre Transparenz ist die Bilddatei selbst maßgeblich.
-5. Über **Drucken → Zu SilverGear Print** öffnest du die [App des Herstellers](https://play.google.com/store/apps/details?id=nl.karsten.silvergear.print). Verbinde dort den Drucker, prüfe den Beschnitt und bestätige den Druck. Falls die Übergabe ausbleibt, speichere das Foto und wähle es in SilverGear Print aus.
+## Drucken mit dem SilverGear 5582
 
-## Datenschutz und Hilfe
+Wähle **Drucken → Zu SilverGear Print**. Das fertige Bild wird an die [Hersteller-App für Android](https://play.google.com/store/apps/details?id=nl.karsten.silvergear.print) übergeben. Wähle dort den Drucker, prüfe die Vorschau und bestätige den Druck. Falls die Übergabe ausbleibt, speichere das Foto und öffne es in SilverGear Print über die Galerie.
 
-Ein Tipp auf **Frida Print** oben öffnet die Hilfe und die Updateprüfung für Erwachsene. Der aktuelle Entwurf mit Foto und die separat benannten Vorlagen liegen im lokalen App-Speicher. Vor dem Löschen der App wichtige Designs als PNG sichern. Die Android-Dateiauswahl gewährt Zugriff auf die ausgewählte Datei. Beim Fotografieren wird die installierte Kamera-App geöffnet. Für den Druck erhält SilverGear Print nach Auswahl nur das fertige Bild. Die Verarbeitung in dieser App liegt beim Hersteller.
+**Direktdruck per Bluetooth ist experimentell.** Der Test für Erwachsene soll den 5582 direkt aus Frida Print ansprechen. Die Übertragung wurde bisher mit simulierten Druckerantworten geprüft. Der Test am echten Gerät steht aus. Farben und Ränder können abweichen. Ein Test kann ein Blatt verbrauchen.
 
-Frida Print nutzt keine Werbung oder Analyse-SDKs. Die manuelle Updateprüfung und der Download verbinden sich mit GitHub und dessen Downloadservern. Sie übertragen die üblichen Verbindungsdaten wie die IP-Adresse. Fotos und Vorlagen bleiben dabei auf dem Gerät. Das WebView lädt den Editor aus den App-Dateien. Die eigenständige HTML-Datei eignet sich zum Ausprobieren im Browser. Sie bietet lokalen JPEG- und PNG-Export. Die Speicherung hängt dort vom Browser und vom Speicherort der HTML-Datei ab.
+| SilverGear 5582 | Format |
+| --- | --- |
+| [Passende Nachfüllkartusche](https://silvergear.eu/de/nachfullungen-fur-mobilen-fotodrucker-20-nachfullungen/) | 54 × 82 mm Papier |
+| Bildfläche | 54 × 72 mm |
+| Bilddatei | 640 × 860 Pixel |
 
-## Drucken und Kompatibilität
+## Installation und Updates für Erwachsene
 
-Die statische Untersuchung der signierten Basis-APK von SilverGear Print 1.0.5-intl aus dem APKPure-Archiv ergab das Profil SilverGear_5582, 640 × 860 Rasterpunkte und 54 × 72 mm Bildfläche. Der Karton nennt das gesamte Papier mit 54 × 82 mm. Die Bildübergabe verwendet Android ACTION_SEND mit image/jpeg, EXTRA_STREAM, ClipData und einer vorübergehenden Lesefreigabe. Die Original-APK, ihr Quellcode, Farbprofile und Herstellerbilder sind kein Teil des Projekts.
+Frida Print läuft ab **Android 9**. Öffne die [aktuelle APK](https://github.com/miri2577/FridaPrint/releases/latest/download/FridaPrint.apk) auf dem Handy und bestätige die Installation. Wenn du noch Version 1.0 hast, installiere die neue APK direkt darüber, damit deine Vorlagen erhalten bleiben.
 
-Der direkte Bluetooth-Test ist für Erwachsene. Verwende ihn nur mit einem in Android gekoppelten 5582, der aktuell frei ist. Android 12 und neuer fragen nach der Berechtigung für Geräte in der Nähe. Der Test sendet erst nach Auswahl und Bestätigung ein Bild. Die Eingabe wird in die Druckfläche eingepasst und in drei unkomprimierten Farbkanälen übertragen. Die Farbwerte sind eine Näherung ohne das gerätespezifische Farbprofil. Die Bestätigung aller Datenblöcke belegt den Empfang. Weder Papiertransport noch Ausdruck wurden mit einem echten Gerät verifiziert. Bei einer Unterbrechung zuerst das Gerät prüfen, um einen doppelten Ausdruck zu vermeiden.
+Ab Version 1.1 findest du die manuelle Updateprüfung unter **Frida Print → Für Erwachsene · GitHub-Updates → Prüfen**. Dafür brauchst du kein GitHub-Konto. Die App prüft die heruntergeladene Datei und die Signatur. Du entscheidest, ob du das Update installierst.
+
+## Datenschutz
+
+Das Fotoatelier funktioniert offline, ohne Werbung und ohne Analyse-SDKs. Entwürfe und Vorlagen bleiben im lokalen App-Speicher. Sichere wichtige Vorlagen vor einer Deinstallation als PNG. Beim Fotografieren öffnet sich die Kamera-App. Bei der Übergabe zum Drucken erhält SilverGear Print das fertige Bild.
+
+Nur wenn du die Updateprüfung oder den Download startest, verbindet sich Frida Print mit GitHub und dessen Downloadservern. Dabei fallen übliche Verbindungsdaten wie die IP-Adresse an. Fotos und Vorlagen bleiben auf deinem Gerät.
+
+## Technische Hinweise
+
+Frida Print ist ein unabhängiges Projekt. Die Basis-APK von SilverGear Print 1.0.5-intl diente zur Untersuchung der Schnittstellen. Hersteller-Code, Farbprofile und Original-APK sind im Projekt nicht enthalten.
+
+Für die Bildübergabe nutzt Frida Print Android ACTION_SEND mit image/jpeg, EXTRA_STREAM, ClipData und einer vorübergehenden Lesefreigabe. Der Bluetooth-Test setzt einen bereits in Android gekoppelten 5582 voraus. Ab Android 12 ist die Berechtigung für Geräte in der Nähe erforderlich. Die App sendet erst nach Auswahl und Bestätigung. Sie überträgt drei unkomprimierte Farbkanäle mit angenäherten Farbwerten. Empfangsbestätigungen belegen den Datentransfer. Bei einem Abbruch zuerst den Drucker prüfen, um doppelte Ausdrucke zu vermeiden.
 
 ## Lokaler Build
 
