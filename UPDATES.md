@@ -41,3 +41,12 @@ python3 tools/release.py --publish
 ```
 
 Anschließend auf [Releases](https://github.com/miri2577/FridaPrint/releases) den Tag, beide Dateien und die Markierung „Latest“ prüfen. Eine bereits vergebene Versionsnummer oder einen bereits bestehenden Tag lehnt das Skript ab.
+
+### Bereits lokal signierte APK über GitHub Actions veröffentlichen
+
+Bei diesem Verfahren bleibt der Signierschlüssel auf dem eigenen Rechner. Der Workflow liest die APK aus dem Zweig `release/v<Versionsname>` und prüft sie mit dem Code aus main. Nur eine korrekt signierte APK mit passendem Paketnamen und identischer Version wird akzeptiert. Der öffentliche Release verweist auf den getesteten Stand von main.
+
+1. Den aktuellen Stand von main mit dem ursprünglichen Schlüssel bauen. Mit `python3 tools/release.py` die Signatur und Paketdaten lokal prüfen.
+2. Für die neue Version einen eigenen Zweig erstellen. Darin ausschließlich die fertige signierte APK als `release/FridaPrint.apk` hinzufügen. Der Beispielzweig für Version 1.1 ist `release/v1.1`. Das Verzeichnis und die Datei sind öffentlich. Keine Schlüssel oder Passwörter hinzufügen.
+3. Unter **Actions → Signierte APK veröffentlichen → Run workflow** den Zweig **main** auswählen und starten. Die Versionsdatei entsteht aus den geprüften APK-Daten und dem Manifest auf main.
+4. Den erfolgreichen Lauf und die beiden öffentlichen Dateien prüfen. Die zusätzliche Kopie im Release-Zweig ist für das Herunterladen von Updates entbehrlich.
