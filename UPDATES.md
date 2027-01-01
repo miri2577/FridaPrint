@@ -3,7 +3,7 @@
 ## Auf dem Handy
 
 1. Lade [FridaPrint.apk](https://github.com/miri2577/FridaPrint/releases/latest/download/FridaPrint.apk) herunter und installiere sie. Bei einer bestehenden Installation von Version 1.0 bleibt der bisherige Entwurf beim Aktualisieren erhalten. Eine Deinstallation löscht lokale Daten.
-2. Tippe ab Version 1.1 oben auf **Frida Print** und am Ende der Hilfe auf **Für Erwachsene · GitHub-Updates**. Wähle **Prüfen**. Die App greift erst dann auf GitHub zu.
+2. Tippe oben auf **Frida Print**. Wähle in 1.1 **Für Erwachsene · GitHub-Updates** und ab 1.2 **Für Erwachsene · Drucker & mehr → GitHub-Updates**. Wähle **Prüfen**. Die App greift erst dann auf GitHub zu.
 3. Bei einer neuen Version kannst du **Laden** wählen. Nach der Prüfung wählst du den Speicherort. Öffne anschließend die gespeicherte APK und bestätige das Update in Android. Wenn Android die Installation aus dieser Quelle blockiert, entscheide mit einem Erwachsenen über die Freigabe für die verwendete Datei-App.
 
 Die App nutzt den öffentlichen [Release-Kanal](https://github.com/miri2577/FridaPrint/releases/latest). Ein Konto oder ein Token ist für den Download entbehrlich. Der Download startet erst auf Wunsch. Der Android-Installationsdialog bleibt unter deiner Kontrolle.
@@ -18,6 +18,10 @@ Die App nutzt den öffentlichen [Release-Kanal](https://github.com/miri2577/Frid
 ## Neue Version veröffentlichen
 
 Beide Dateien eines Releases tragen immer die Namen `FridaPrint.apk` und `version.json`. Das Tag ist `v` gefolgt von `versionName`, zum Beispiel `v1.1`. Für jede Folgeversion sowohl `versionCode` als auch `versionName` in AndroidManifest.xml erhöhen. Den Stand prüfen und nach main übertragen. Die Veröffentlichung legt einen neuen Tag an.
+
+### Prüflauf ohne Signierschlüssel
+
+**Actions → Android-Build prüfen → Run workflow** führt die Tests aus und baut die unsignierte APK. Das Artefakt dient der Prüfung und kann erst nach Signierung mit dem Originalschlüssel als Update installiert werden. Dieser Lauf veröffentlicht kein Release.
 
 ### Über GitHub Actions
 

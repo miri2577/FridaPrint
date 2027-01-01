@@ -6,7 +6,7 @@ BT="${BUILD_TOOLS:-$ANDROID_HOME/build-tools/35.0.0}"
 SDK="$ANDROID_HOME/platforms/android-35/android.jar"
 OUT="${OUT:-$PWD/build}"
 KEY="${KEYSTORE:-$HOME/.android/fridaprint.p12}"
-mkdir -p "$OUT" "$(dirname "$KEY")"
+mkdir -p "$OUT"
 tmp=$(mktemp -d "$OUT/tmp.XXXXXX")
 mkdir -p "$tmp/classes" "$tmp/dex"
 "$BT/aapt2" compile --dir res -o "$tmp/res.zip"
@@ -19,6 +19,11 @@ fi
 "$BT/d8" --min-api 28 --lib "$SDK" --output "$tmp/dex" "$tmp"/classes/de/fridaprint/atelier/*.class
 zip -jq "$tmp/base.apk" "$tmp/dex/classes.dex"
 "$BT/zipalign" -f -p 4 "$tmp/base.apk" "$tmp/aligned.apk"
+if [ "${1:-}" = "--unsigned" ]; then
+  mv "$tmp/aligned.apk" "$OUT/FridaPrint-unsigned.apk"
+  exit 0
+fi
+mkdir -p "$(dirname "$KEY")"
 if [ ! -f "$KEY" ]; then
   if [ -z "${FRIDAPRINT_PASS:-}" ]; then export FRIDAPRINT_PASS=$(openssl rand -hex 24); (umask 077; printf '%s' "$FRIDAPRINT_PASS" > "$KEY.pass"); fi
   keytool -genkeypair -alias fridaprint -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=Frida Print Local Build" -keystore "$KEY" -storetype PKCS12 -storepass:env FRIDAPRINT_PASS

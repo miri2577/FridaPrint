@@ -86,8 +86,8 @@ def publish(apk, index):
         raise ValueError("Dieser Tag ist bereits vergeben")
     notes = ("Für Android ab Version 9. FridaPrint.apk herunterladen und öffnen. "
              "Installierte Versionen können mit derselben Signatur aktualisiert werden. "
-             "Updateprüfung über das Logo und „Für Erwachsene · GitHub-Updates“. "
-             "Direktdruck per Bluetooth ist experimentell.")
+             "Updateprüfung über das Logo unter „Für Erwachsene · Drucker & mehr“. "
+             "Ein Tipp auf Drucken startet den Bluetooth-Druck direkt. Druckerstatus und Farbwahl findest du im Erwachsenenbereich.")
     print(run("gh", "release", "create", tag, apk, index, "-R", REPO, "--target", commit,
               "--title", f"Frida Print {version}", "--latest", "--notes", notes))
     latest = json.loads(run("gh", "api", f"repos/{REPO}/releases/latest"))

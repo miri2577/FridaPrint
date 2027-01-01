@@ -15,15 +15,15 @@
 1. **Foto aussuchen.** Nimm mit der Kamera ein Foto auf oder wähle eins aus deiner Galerie. Du kannst es drehen, verschieben und vergrößern.
 2. **Rahmen gestalten.** Tippe auf **Vorlagen → Öffnen** und wähle eines von 50 Motiven. Oder starte mit **Leeres Blatt**. Mit dem Finger kannst du malen, radieren und Sticker verschieben. Unter **Text** findest du drei Schriften.
 3. **Noch einmal verwenden.** Tippe auf **Vorlagen → Speichern → In meine Mappe**. Frida Print speichert die Zeichnung ohne Foto. Probiere sie gleich mit einem anderen Bild aus.
-4. **Bild mitnehmen.** Über **Drucken → Foto speichern** sicherst du das fertige Bild als JPEG. Mit **Als PNG sichern** kannst du deinen transparenten Rahmen auf ein anderes Gerät übertragen.
+4. **Bild mitnehmen.** Über **Frida Print → Foto speichern** sicherst du das fertige Bild als JPEG. Mit **Als PNG sichern** kannst du deinen transparenten Rahmen auf ein anderes Gerät übertragen.
 
 Die zehn Themen sind **Tiere, Natur, Am Meer, Weltraum, Zauberwelt, Geburtstag, Unterwegs, Sport, Hobbys und Jahreszeiten**. Tippe auf das Logo **Frida Print**, um die Hilfe zu öffnen.
 
 ## Drucken mit dem SilverGear 5582
 
-Wähle **Drucken → Zu SilverGear Print**. Das fertige Bild wird an die [Hersteller-App für Android](https://play.google.com/store/apps/details?id=nl.karsten.silvergear.print) übergeben. Wähle dort den Drucker, prüfe die Vorschau und bestätige den Druck. Falls die Übergabe ausbleibt, speichere das Foto und öffne es in SilverGear Print über die Galerie.
+Ab Version 1.2 reicht ein Tipp auf **Drucken**. Das aktuelle Bild wird direkt per Bluetooth an den 5582 gesendet. Es gibt keine weitere Bestätigung. Der Druck verbraucht ein Blatt. In Version 1.1 gilt noch der bisherige Ablauf.
 
-**Direktdruck per Bluetooth ist experimentell.** Der Test für Erwachsene soll den 5582 direkt aus Frida Print ansprechen. Die Übertragung wurde bisher mit simulierten Druckerantworten geprüft. Der Test am echten Gerät steht aus. Farben und Ränder können abweichen. Ein Test kann ein Blatt verbrauchen.
+Ein einziger gekoppelter 5582 wird automatisch gewählt. Bei mehreren Geräten fragt Frida Print einmal nach und merkt sich die Wahl. Ist der gespeicherte Drucker nicht mehr gekoppelt, wähle den gewünschten Drucker erneut. Die Einrichtung findest du unter **Frida Print → Für Erwachsene · Drucker & mehr**. Nach der ersten Kopplung zurück zum Bild gehen und auf **Drucken** tippen.
 
 | SilverGear 5582 | Format |
 | --- | --- |
@@ -35,11 +35,11 @@ Wähle **Drucken → Zu SilverGear Print**. Das fertige Bild wird an die [Herste
 
 Frida Print läuft ab **Android 9**. Öffne die [aktuelle APK](https://github.com/miri2577/FridaPrint/releases/latest/download/FridaPrint.apk) auf dem Handy und bestätige die Installation. Wenn du noch Version 1.0 hast, installiere die neue APK direkt darüber, damit deine Vorlagen erhalten bleiben.
 
-Ab Version 1.1 findest du die manuelle Updateprüfung unter **Frida Print → Für Erwachsene · GitHub-Updates → Prüfen**. Dafür brauchst du kein GitHub-Konto. Die App prüft die heruntergeladene Datei und die Signatur. Du entscheidest, ob du das Update installierst.
+In 1.1 findest du die Updateprüfung unter **Frida Print → Für Erwachsene · GitHub-Updates → Prüfen**, ab 1.2 unter **Frida Print → Für Erwachsene · Drucker & mehr → GitHub-Updates → Prüfen**. Dafür brauchst du kein GitHub-Konto. Die App prüft die heruntergeladene Datei und die Signatur. Du entscheidest, ob du das Update installierst.
 
 ## Datenschutz
 
-Das Fotoatelier funktioniert offline, ohne Werbung und ohne Analyse-SDKs. Entwürfe und Vorlagen bleiben im lokalen App-Speicher. Sichere wichtige Vorlagen vor einer Deinstallation als PNG. Beim Fotografieren öffnet sich die Kamera-App. Bei der Übergabe zum Drucken erhält SilverGear Print das fertige Bild.
+Das Fotoatelier funktioniert offline, ohne Werbung und ohne Analyse-SDKs. Entwürfe und Vorlagen bleiben im lokalen App-Speicher. Sichere wichtige Vorlagen vor einer Deinstallation als PNG. Beim Fotografieren öffnet sich die Kamera-App. Beim Direktdruck sendet Frida Print das Bild per Bluetooth an den gewählten Drucker.
 
 Nur wenn du die Updateprüfung oder den Download startest, verbindet sich Frida Print mit GitHub und dessen Downloadservern. Dabei fallen übliche Verbindungsdaten wie die IP-Adresse an. Fotos und Vorlagen bleiben auf deinem Gerät.
 
@@ -47,7 +47,19 @@ Nur wenn du die Updateprüfung oder den Download startest, verbindet sich Frida 
 
 Frida Print ist ein unabhängiges Projekt. Die Basis-APK von SilverGear Print 1.0.5-intl diente zur Untersuchung der Schnittstellen. Hersteller-Code, Farbprofile und Original-APK sind im Projekt nicht enthalten.
 
-Für die Bildübergabe nutzt Frida Print Android ACTION_SEND mit image/jpeg, EXTRA_STREAM, ClipData und einer vorübergehenden Lesefreigabe. Der Bluetooth-Test setzt einen bereits in Android gekoppelten 5582 voraus. Ab Android 12 ist die Berechtigung für Geräte in der Nähe erforderlich. Die App sendet erst nach Auswahl und Bestätigung. Sie überträgt drei unkomprimierte Farbkanäle mit angenäherten Farbwerten. Empfangsbestätigungen belegen den Datentransfer. Bei einem Abbruch zuerst den Drucker prüfen, um doppelte Ausdrucke zu vermeiden.
+Ab 1.2 kann Frida Print den Drucker direkt in der App suchen. Android 9 bis 11 benötigen für die Suche eine Standortfreigabe. Ab Android 12 ist die Berechtigung für Geräte in der Nähe erforderlich. Sie überträgt drei unkomprimierte Farbkanäle mit angenäherten Farbwerten. Empfangsbestätigungen belegen den Datentransfer. Bei einem Abbruch zuerst den Drucker prüfen, um doppelte Ausdrucke zu vermeiden.
+
+## Lokale Testversion für Android
+
+Unter Linux baut `./tools/test-phone.sh --wifi` eine separate **Frida Print Test** und installiert sie mit ADB über WLAN. Ab Android 11 in den Entwickleroptionen WLAN-Debugging aktivieren. Bei der ersten Kopplung die Adresse aus „Gerät mit Kopplungscode koppeln“ und anschließend den Code im Terminal eingeben. Für die Verbindung die Adresse mit Port von der Hauptseite „WLAN-Debugging“ verwenden. Für USB stattdessen `--install` verwenden. Ohne Argument entsteht nur die APK unter `build/phone-test/FridaPrint-Test.apk`. Falls SDK-Werkzeuge fehlen, fragt das Skript vor dem Download der Kommandozeilenwerkzeuge von Google nach.
+
+Unter **Frida Print → Für Erwachsene · Drucker & mehr** kannst du Drucker koppeln und über **Drucker & Status** den Status abfragen oder einen anderen Drucker auswählen. **Druckfarben** speichert die Farbwahl. Standard ist D mit helleren, kräftigeren Farben und klarerem Gelb. **Farben vergleichen …** erstellt nach Bestätigung eine eigene Vergleichsseite mit allen vier Varianten. Die normale Drucktaste druckt immer nur das aktuelle Bild.
+
+### Druckerstatus und Fortschritt
+
+Vor jeder Bildübertragung prüft die Test-App den Status erneut. Bei einer Störung oder ausbleibender Statusantwort sendet sie keine Bilddaten. Der Drucker kann unter anderem fehlendes Papier, Papierstau, eine fehlende Kartusche, Farbbandprobleme und einen schwachen Akku melden. Die Statusabfrage zählt keine verbleibenden Blätter. Manche Fehler kann der Drucker erst beim Einziehen erkennen.
+
+Die 18 Blöcke zeigen den Datentransfer an. Für Gelb, Magenta, Cyan und Laminieren zeigt Frida Print jeweils die vom Drucker gemeldete Phase an. Der Hinweis „Druck abgeschlossen“ erfordert eine gesonderte Erfolgsmeldung. Bleibt diese innerhalb von zwei Minuten nach dem Transfer aus, am Gerät prüfen, ob das Bild bereits gedruckt wurde. Die App wiederholt den Auftrag nicht automatisch.
 
 ## Lokaler Build
 

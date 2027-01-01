@@ -327,18 +327,29 @@ function exportFile(mode){
  const a=document.createElement('a');a.download='Frida-Print-'+Date.now()+(overlayOnly?'.png':'.jpg');a.href=uri;a.click();
  notify('Dein Download wurde gestartet.')
 }
-function printSheet(){
+function printPicture(){
+ if(!native){savePicture();return}
+ if(!data.photo&&!data.items.length&&!data.frame){notify('Male etwas oder wähle ein Foto aus.');return}
+ const button=$('print');
+ button.disabled=true;
+ try{selected=-1;controls();exportFile('direct')}
+ finally{setTimeout(()=>{button.disabled=false},1500)}
+}
+function savePicture(){
  selected=-1;render();controls();
- sheet('Dein Druckbild','<img id="proof" alt="Fertiges Bild"><p class="sub">SilverGear 5582 · 54 × 72 mm</p>'+
-  (native?b('send','Zu SilverGear Print','print','green'):'<p>Speichere dein Foto und wähle es in SilverGear Print aus deiner Galerie aus.</p>')+
-  b('export','Foto speichern','download',native?'':'green')+
-  (native?b('direct','Für Erwachsene · Bluetooth-Test','bt','plain'):''));
+ sheet('Dein Bild','<img id="proof" alt="Fertiges Bild">'+b('export','Foto speichern','download','green'));
  $('proof').src=art.toDataURL('image/jpeg',.98);
- click('export',()=>exportFile('save'));
- if(native){
-   click('send',()=>exportFile('send'));
-   click('direct',()=>{sheet('Bluetooth-Test','<p>Nur für Erwachsene. Dieser Versuch kann ein Blatt verbrauchen. Farben und Ränder können abweichen.</p><p>Kopple den 5582 in Android und trenne ihn in SilverGear Print, falls die Verbindung belegt ist. Du musst den Druck gleich noch bestätigen.</p>'+b('find','Gekoppelte Drucker zeigen','bt','green')+b('back','Zurück'));click('find',()=>native.paired());click('back',printSheet)})
- }
+ click('export',()=>exportFile('save'))
+}
+function printerSettings(){
+ sheet('Für Erwachsene','<p>Ein Tipp auf „Drucken“ druckt ein Foto. Bei einem gekoppelten 5582 findet die App den Drucker automatisch.</p>'+
+   b('paired','Drucker & Status','bt','green')+b('find','Neuen Drucker koppeln','bt')+
+   b('colors','Druckfarben','draw')+b('compare','Farben vergleichen …','print','plain')+
+   b('checkUpdates','GitHub-Updates','download','plain'));
+ click('paired',()=>native.printers(false));click('find',()=>native.printers(true));
+ click('colors',()=>native.colors());
+ click('compare',()=>confirmSheet('Farben vergleichen?','Alle vier Varianten kommen auf ein Blatt.','Vergleich drucken',()=>exportFile('compare')));
+ click('checkUpdates',()=>{closeSheet();native.updates()})
 }
 window.nativeReport=(title,note)=>{
  sheet(title,'<p id="report"></p>'+b('got','Okay','check','green'));$('report').textContent=note;click('got',closeSheet)
@@ -350,8 +361,15 @@ window.goBack=()=>{
  return false
 };
 function help(){
- sheet('Hallo bei Frida Print!', '<p><b>1. Foto aussuchen</b><br>Tippe auf Kamera oder Galerie. Mit dem Schieber unten machst du das Foto größer. Ziehe es dann mit dem Finger.</p><p><b>2. Dein Bild malen</b><br>Unter Malen findest du Stift und Radierer. Tippe auf Sticker oder Text, um sie aufs Bild zu setzen. Ziehe sie an ihren Platz. Der Pfeil oben macht den letzten Schritt rückgängig.</p><p><b>3. Noch mal benutzen</b><br>Tippe auf Vorlagen und dann auf Speichern. Öffne deine Vorlage und wähle ein anderes Foto. Mit Leeres Blatt fängst du von vorne an.</p><p><b>4. Drucken</b><br>Schau mit einem Erwachsenen in die Vorschau. In SilverGear Print wählt ihr den Drucker und startet den Druck.</p><p class="sub">Frida Print · Unabhängige App für den 5582. Der Entwurf bleibt lokal auf diesem Gerät.</p>'+b('got','Los geht’s','check','green')+(native?b('checkUpdates','Für Erwachsene · GitHub-Updates','download','plain'):''));click('got',closeSheet);
- if(native)click('checkUpdates',()=>{closeSheet();native.updates()})
+ sheet('Frida Print', (native?b('setup','Für Erwachsene · Drucker & mehr','bt','green'):'')+
+   b('savePicture','Foto speichern','download')+
+   '<p><b>1. Foto aussuchen</b><br>Tippe auf Kamera oder Galerie.</p>'+
+   '<p><b>2. Bild gestalten</b><br>Male auf dein Foto. Ziehe Sticker und Text dorthin, wo sie dir gefallen. Der Pfeil oben macht den letzten Schritt rückgängig.</p>'+
+   '<p><b>3. Vorlage behalten</b><br>Tippe auf Vorlagen und dann auf Speichern. So kannst du dein Bild mit einem anderen Foto noch einmal machen.</p>'+
+   (native?'<p><b>4. Drucken</b><br>Schalte den Drucker ein. Tippe einmal auf Drucken. Dein Foto wird sofort gedruckt.</p>':'')+
+   b('got','Los geht’s','check','green'));
+ click('got',closeSheet);click('savePicture',savePicture);
+ if(native)click('setup',printerSettings)
 }
 async function boot(){
  try{
@@ -365,9 +383,9 @@ async function boot(){
 $('tabs').innerHTML=[['photo','Foto'],['draw','Malen'],['sticker','Sticker'],['text','Text'],['layers','Vorlagen']].map(([id,t])=>'<button id="'+id+'">'+icon(id,32)+t+'</button>').join('');
 for(const el of $('tabs').children)click(el.id,()=>switchTab(el.id));
 $('undo').innerHTML=icon('undo');$('redo').innerHTML=icon('redo');
-$('print').innerHTML=icon('print',21)+'Drucken';
+$('print').innerHTML=native?icon('print',21)+'Drucken':icon('download',21)+'Speichern';
 click('undo',()=>historyStep(before,after));click('redo',()=>historyStep(after,before));
-click('print',printSheet);click('help',help);
+click('print',printPicture);click('help',help);
 $('shade').onclick=e=>{if(e.target===$('shade'))closeSheet()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')window.goBack()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&db&&ready){clearTimeout(saveTimer);store('bilder','put',data,'draft').catch(()=>{})}});

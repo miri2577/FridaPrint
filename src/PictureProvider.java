@@ -12,17 +12,17 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.UUID;
 
-/** Only camera captures and explicit exports may be shared. Grants apply to one URI at a time. */
+/** Only temporary camera captures may be shared. Grants apply to one URI at a time. */
 public final class PictureProvider extends ContentProvider {
     static final String AUTHORITY="de.fridaprint.atelier.pic";
     static File folder(Context c) { File dir=new File(c.getCacheDir(),"pictures");dir.mkdirs();return dir; }
-    static Uri fresh(String prefix) {
-        return Uri.parse("content://"+AUTHORITY+"/"+prefix+"-"+UUID.randomUUID()+".jpg");
+    static Uri cameraUri() {
+        return Uri.parse("content://"+AUTHORITY+"/Kamera-"+UUID.randomUUID()+".jpg");
     }
     static File file(Context c, Uri u) {
         String name=u.getLastPathSegment();
         if (!AUTHORITY.equals(u.getAuthority()) || u.getPathSegments().size()!=1 || name==null ||
-            !name.matches("(Kamera|Frida-Print)-[a-f0-9-]{36}\\.jpg")) throw new SecurityException();
+            !name.matches("Kamera-[a-f0-9-]{36}\\.jpg")) throw new SecurityException();
         return new File(folder(c),name);
     }
     public boolean onCreate(){return true;}
